@@ -19,3 +19,27 @@ speed_y = 5
 score_left = 0
 score_right = 0
 game_over = False
+def reset_ball():
+    global speed_x, speed_y
+    ball.center = (400, 300)
+    speed_x = random.choice([-5, 5])
+    speed_y = random.choice([-5, 5])
+
+running = True
+
+while running:
+
+    screen.fill((10, 10, 30))
+
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            running = False
+
+        if event.type == pygame.KEYDOWN:
+            if event.key == pygame.K_r and game_over:
+                score_left = 0
+                score_right = 0
+                game_over = False
+                reset_ball()
+
+    keys = pygame.key.get_pressed()
