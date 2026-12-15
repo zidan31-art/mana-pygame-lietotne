@@ -1,52 +1,63 @@
-🎮 PONG BATTLE
 
-PONG BATTLE ir divu spēlētāju arkādes spēle, kas izveidota, izmantojot Python programmēšanas valodu un Pygame bibliotēku. Spēles mērķis ir atsist bumbiņu ar savu platformu un neļaut tai nokļūt aiz saviem vārtiem.
+# 🎮 PONG BATTLE
 
-🕹️ Spēles apraksts
+**PONG BATTLE** ir divu spēlētāju arkādes spēle, kas izveidota, izmantojot Python programmēšanas valodu un Pygame bibliotēku.
 
-Spēlē piedalās divi spēlētāji. Katrs spēlētājs kontrolē savu platformu un cenšas iegūt punktus, panākot, ka bumbiņa nokļūst pretinieka laukuma pusē.
+## 🕹️ Spēles apraksts
 
-Uzvar tas spēlētājs, kurš pirmais iegūst 5 punktus.
+Spēlē piedalās divi spēlētāji. Katrs spēlētājs kontrolē savu platformu un cenšas atsist bumbiņu, lai pretinieks to nevarētu atsist atpakaļ.
 
-🎯 Vadība
-Spēlētājs	Kustība uz augšu	Kustība uz leju
-1. spēlētājs	W	S
-2. spēlētājs	↑ (bultiņa uz augšu)	↓ (bultiņa uz leju)
-R – sākt spēli no jauna pēc spēles beigām.
-X – aizvērt spēli, izmantojot loga aizvēršanas pogu.
-⚙️ Izmantotās tehnoloģijas
-Python – spēles programmēšanas valoda.
-Pygame – bibliotēka spēles grafikas, kustību un vadības izveidei.
-Random – bibliotēka nejauša bumbiņas kustības virziena izvēlei.
-🚀 Kā palaist spēli?
-Pārliecinies, ka datorā ir instalēts Python.
-Instalē Pygame bibliotēku:
-bash
+Uzvar tas spēlētājs, kurš pirmais iegūst **5 punktus**!
+
+## 🎯 Vadība
+
+| Spēlētājs | Uz augšu | Uz leju |
+|-----------|----------|---------|
+| 1. spēlētājs | W | S |
+| 2. spēlētājs | ↑ | ↓ |
+
+**R** – restartēt spēli pēc tās beigām.
+
+## ⚙️ Izmantotās tehnoloģijas
+
+- Python
+- Pygame
+- Random
+
+## 🚀 Kā palaist spēli?
+
+1. Instalē Python.
+2. Instalē Pygame bibliotēku:
+
+```bash
 pip install pygame
+```
 
-Lejupielādē vai klonē šo GitHub repozitoriju:
-bash
-git clone TAVA_REPOZITORIJA_ADRESE
+3. Lejupielādē šo projektu no GitHub.
+4. Atver projekta mapi.
+5. Palaid spēli ar komandu:
 
-Atver projekta mapi.
-Palaid spēles failu:
-bash
+```bash
 python main.py
+```
 
-🏆 Spēles iespējas
-Divu spēlētāju režīms.
-Platformu kustība ar tastatūras palīdzību.
-Bumbiņas kustība un atsitieni pret sienām.
-Atsitieni pret spēlētāju platformām.
-Automātiska punktu skaitīšana.
-Uzvara, sasniedzot 5 punktus.
-Iespēja sākt spēli no jauna.
-🎨 Dizains
+## 🏆 Spēles iespējas
 
-Spēlei ir tumšs fons, krāsainas spēlētāju platformas un balta bumbiņa. Spēles vidū atrodas pārtraukta viduslīnija, bet augšpusē tiek attēlots abu spēlētāju rezultāts.
+- Divu spēlētāju režīms.
+- Platformu kustība ar tastatūru.
+- Bumbiņas kustība un atsitieni.
+- Punktu skaitīšanas sistēma.
+- Uzvara, sasniedzot 5 punktus.
+- Iespēja restartēt spēli.
 
-👨‍💻 Zidans Šehata
+## 🎨 Dizains
+
+Spēlei ir tumšs fons, divas krāsainas spēlētāju platformas, balta bumbiņa un viduslīnija.
+
+## 👨‍💻 Zidans Šehata
 
 Izveidots kā Python programmēšanas projekts, izmantojot Pygame bibliotēku.
 
-Paldies, ka apskatīji manu projektu! 🎮
+---
+
+**Paldies, ka apskatīji manu projektu!** 🎮
