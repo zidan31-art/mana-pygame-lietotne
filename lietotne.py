@@ -43,3 +43,43 @@ while running:
                 reset_ball()
 
     keys = pygame.key.get_pressed()
+  if not game_over:
+
+        # Spēlētājs 1
+        if keys[pygame.K_w] and left.top > 0:
+            left.y -= 7
+        if keys[pygame.K_s] and left.bottom < 600:
+            left.y += 7
+
+        # Spēlētājs 2
+        if keys[pygame.K_UP] and right.top > 0:
+            right.y -= 7
+        if keys[pygame.K_DOWN] and right.bottom < 600:
+            right.y += 7
+
+        # Bumbiņas kustība
+        ball.x += speed_x
+        ball.y += speed_y
+
+        # Atsitiens pret sienām
+        if ball.top <= 0 or ball.bottom >= 600:
+            speed_y *= -1
+
+        # Atsitiens pret spēlētājiem
+        if ball.colliderect(left) and speed_x < 0:
+            speed_x *= -1
+
+        if ball.colliderect(right) and speed_x > 0:
+            speed_x *= -1
+
+        # Punktu piešķiršana
+        if ball.left <= 0:
+            score_right += 1
+            reset_ball()
+
+        if ball.right >= 800:
+            score_left += 1
+            reset_ball()
+
+        if score_left >= 5 or score_right >= 5:
+            game_over = True
