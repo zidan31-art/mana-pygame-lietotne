@@ -83,3 +83,34 @@ while running:
 
         if score_left >= 5 or score_right >= 5:
             game_over = True
+ # Viduslīnija
+    for y in range(0, 600, 30):
+        pygame.draw.rect(screen, (80, 80, 120),
+                         (397, y, 6, 15))
+
+    # Spēlētāji un bumbiņa
+    pygame.draw.rect(screen, (0, 255, 200), left)
+    pygame.draw.rect(screen, (255, 70, 120), right)
+    pygame.draw.ellipse(screen, (255, 255, 255), ball)
+
+    # Rezultāts
+    text = font.render(
+        f"{score_left}   :   {score_right}",
+        True, (255, 255, 255)
+    )
+    screen.blit(text, (330, 30))
+
+    if game_over:
+        winner = "PLAYER 1 WINS!" if score_left >= 5 else "PLAYER 2 WINS!"
+
+        message = font.render(winner, True, (0, 255, 150))
+        screen.blit(message, (220, 250))
+
+        restart = font.render("PRESS R TO RESTART",
+                              True, (255, 255, 255))
+        screen.blit(restart, (220, 320))
+
+    pygame.display.flip()
+    clock.tick(60)
+
+pygame.quit()
