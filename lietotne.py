@@ -7,6 +7,13 @@ screen = pygame.display.set_mode((800, 600))
 pygame.display.set_caption("PONG BATTLE")
 clock = pygame.time.Clock()
 
+# --- IELĀDĒJAM BILDI ---
+bilde = pygame.image.load("bilde.jpg").convert()
+# Samazinām bildi līdz 80x80 pikseļiem (ja vajag citu izmēru, pamaini ciparus)
+bilde = pygame.transform.scale(bilde, (80, 80))
+# Novietojam bildes augšējo labo stūri pie ekrāna labās malas (ar 10px atstarpi)
+bilde_rect = bilde.get_rect(topright=(790, 10))
+
 font = pygame.font.SysFont("arial", 40, bold=True)
 
 left = pygame.Rect(30, 250, 15, 100)
@@ -19,6 +26,7 @@ speed_y = 5
 score_left = 0
 score_right = 0
 game_over = False
+
 def reset_ball():
     global speed_x, speed_y
     ball.center = (400, 300)
@@ -30,6 +38,9 @@ running = True
 while running:
 
     screen.fill((10, 10, 30))
+
+    # --- UZZĪMĒJAM BILDI AUGŠĒJĀ LABAJĀ STŪRĪ ---
+    screen.blit(bilde, bilde_rect)
 
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
@@ -43,7 +54,8 @@ while running:
                 reset_ball()
 
     keys = pygame.key.get_pressed()
-  if not game_over:
+
+    if not game_over:
 
         # Spēlētājs 1
         if keys[pygame.K_w] and left.top > 0:
@@ -83,7 +95,8 @@ while running:
 
         if score_left >= 5 or score_right >= 5:
             game_over = True
- # Viduslīnija
+
+    # Viduslīnija
     for y in range(0, 600, 30):
         pygame.draw.rect(screen, (80, 80, 120),
                          (397, y, 6, 15))
